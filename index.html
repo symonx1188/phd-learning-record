@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>闫铭熙 · 直博学习记录</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3eee4;
+      --banner: #e7dfd1;
+      --ink: #1b1714;
+      --muted: #6d655c;
+      --faint: #9a9186;
+      --line: #ddd4c8;
+      --accent: #1e3a5f;
+      --now: #1e3a5f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.28  0 0 0 0 0.22  0 0 0 0 0.14  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 27px,
+          rgba(30, 58, 95, 0.045) 27px,
+          rgba(30, 58, 95, 0.045) 28px
+        );
+      background-attachment: fixed;
+    }
+    .banner {
+      background: var(--banner);
+      border-bottom: 1px solid rgba(60, 48, 32, 0.10);
+    }
+    .banner .inner, .wrap {
+      width: min(760px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+    .banner .inner { padding: 40px 0 36px; }
+    .wrap { padding: 40px 0 96px; }
+    #banner-timeline { margin-top: 8px; padding-top: 22px; border-top: 1px solid rgba(60, 48, 32, 0.10); }
+    #banner-timeline h3 { margin: 0 0 12px; font-size: 18px; }
+    .ui, nav, .meta, .kicker, .btn-text, button, .filters, .status, .fields dt {
+      font-family: "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+
+    header { padding-bottom: 0; border-bottom: none; }
+    .name { font-size: 34px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.25; margin: 0; }
+    .ident { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: 0.06em; }
+    nav { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; letter-spacing: 0.04em; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a.active { color: var(--ink); }
+    nav a.active { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+    .page { display: none; padding-top: 40px; }
+    .page.on { display: block; }
+    .kicker { font-size: 12px; letter-spacing: 0.16em; color: var(--faint); text-transform: uppercase; margin: 0 0 8px; }
+    h2 { font-size: 26px; font-weight: 700; letter-spacing: 0.03em; margin: 0 0 14px; line-height: 1.35; }
+    h3 { font-size: 18px; font-weight: 700; margin: 36px 0 10px; letter-spacing: 0.02em; }
+    p { margin: 0 0 14px; }
+    .lead { font-size: 22px; line-height: 1.55; margin-bottom: 28px; }
+    .nowbox, .nextbox { padding: 22px 0; border-top: 1px solid var(--line); }
+    .nowbox { border-top: none; padding-top: 0; }
+    .label { font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; font-size: 12px; letter-spacing: 0.14em; color: var(--faint); margin: 0 0 6px; }
+    .big { font-size: 22px; line-height: 1.5; margin: 0; }
+    .sub { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+    .tl { list-style: none; margin: 8px 0 0; padding: 0 0 0 2px; border-left: 1px solid var(--line); }
+    .tl li { position: relative; padding: 0 0 28px 28px; }
+    .tl li:last-child { padding-bottom: 0; }
+    .tl li::before {
+      content: "";
+      position: absolute;
+      left: -5px; top: 10px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--banner);
+      border: 1px solid var(--line);
+    }
+    .tl li.current::before { background: var(--accent); border-color: var(--accent); }
+    .tl .when { font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; font-size: 12px; letter-spacing: 0.08em; color: var(--faint); }
+    .tl .what { margin: 2px 0 0; }
+    .tl .current .what { font-weight: 700; }
+    .status {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 1px 7px;
+      margin-left: 8px;
+      vertical-align: 1px;
+    }
+    .props { margin: 8px 0 0; }
+    .props div { display: grid; grid-template-columns: minmax(7em, 11em) 1fr; gap: 4px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .props dt, .props .k { color: var(--muted); font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; font-size: 13px; }
+    .note { color: var(--muted); font-size: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 8px 0 28px; font-size: 13px; letter-spacing: 0.04em; }
+    .filters button {
+      background: none; border: 0; padding: 0; cursor: pointer;
+      color: var(--muted); font-size: 13px; letter-spacing: 0.04em;
+    }
+    .filters button.on, .filters button:hover { color: var(--ink); }
+    .filters button.on { border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+    .entry { padding: 20px 0; border-top: 1px solid var(--line); }
+    .entry:first-of-type { border-top: none; }
+    .entry h3 { margin: 0 0 6px; font-size: 18px; }
+    .entry .meta { color: var(--muted); font-size: 13px; letter-spacing: 0.02em; }
+    .entry .sum { margin: 8px 0 0; font-size: 15.5px; }
+    .tag-demo {
+      font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--faint);
+      border: 1px solid var(--line); padding: 0 6px; margin-right: 8px;
+    }
+    .fields { margin: 18px 0 0; }
+    .fields div { display: grid; grid-template-columns: minmax(7em, 11em) 1fr; gap: 2px 16px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .fields dt, .fields .k { color: var(--muted); font-size: 13px; }
+    .round { padding: 16px 0 4px; border-top: 1px solid var(--line); }
+    .round:first-of-type { border-top: none; }
+    .book { padding: 18px 0; border-top: 1px solid var(--line); }
+    .book:first-of-type { border-top: none; }
+    .book h3 { margin: 0 0 4px; font-size: 18px; }
+    footer.site {
+      margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
+      color: var(--faint); font-size: 13px; font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+    }
+    .split { display: grid; gap: 8px; }
+    @media (max-width: 640px) {
+      .banner .inner, .wrap { width: calc(100% - 36px); }
+      .banner .inner { padding: 28px 0 28px; }
+      .wrap { padding-top: 28px; }
+      .name { font-size: 28px; }
+      .lead, .big { font-size: 20px; }
+      .props div, .fields div { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="inner">
+      <header>
+        <p class="name">闫铭熙</p>
+        <p class="ident ui">华中科技大学　·　人工智能安全　·　直博（博0）</p>
+        <nav class="ui" aria-label="栏目">
+          <a href="#home" data-nav="home" class="active">首页</a>
+          <a href="#research" data-nav="research">研究主线</a>
+          <a href="#literature" data-nav="literature">文献库</a>
+          <a href="#reading" data-nav="reading">精读与写作</a>
+          <a href="#foundations" data-nav="foundations">基础沉淀</a>
+          <a href="#growth" data-nav="growth">成长记录</a>
+        </nav>
+      </header>
+      <div id="banner-timeline" hidden>
+        <h3 style="margin-top:28px;">生涯时间线</h3>
+        <ol class="tl">
+          <li class="current">
+            <div class="when">2026 年 11 月　<span class="status">当前</span></div>
+            <div class="what">明确课题与节奏，精读文献、补齐基础</div>
+          </li>
+          <li>
+            <div class="when">2026 年 12 月</div>
+            <div class="what">开题</div>
+          </li>
+          <li>
+            <div class="when">寒假结束前</div>
+            <div class="what">跑完主实验</div>
+          </li>
+          <li>
+            <div class="when">2027 年 3 月前</div>
+            <div class="what">完成本科毕设，并写成约三区水平的英文论文</div>
+          </li>
+          <li>
+            <div class="when">2027 年</div>
+            <div class="what">与聂学长从同一研究出发点，合作冲击 NeurIPS</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <section id="home" class="page on">
+        <p class="kicker">Overview</p>
+        <h2>现在在哪</h2>
+        <p class="lead">正在沉淀理论与论文阅读，暂不急于上手实验。</p>
+        <div class="nowbox">
+          <p class="label">当前阶段</p>
+          <p class="big">先把文献和基础打扎实，与聂学长建立共同语言。</p>
+          <p class="sub">本科毕设是其拟投 ICML 课题的简化前期实验，不必在毕设上钻牛角尖，但要为后续三区英文论文留出创新空间。</p>
+        </div>
+        <div class="nextbox">
+          <p class="label">下一个节点</p>
+          <p class="big">2026 年 12 月开题</p>
+          <p class="sub">再往后：寒假结束前跑完主实验，2027 年 3 月前完成毕设及三区论文。</p>
+        </div>
+      </section>
+
+      <section id="research" class="page">
+        <p class="kicker">Research</p>
+        <h2>研究主线</h2>
+        <p class="lead">大语言模型蒸馏中的安全几何漂移轻量化校正方法</p>
+        <div class="props">
+          <div><span class="k">指导</span><span>聂子善学长（华中科技大学 AI 安全小组）</span></div>
+          <div><span class="k">方向</span><span>大模型安全对齐与激活引导（小组方向二）</span></div>
+          <div><span class="k">问题</span><span>分析知识蒸馏引起的安全表征 / 几何漂移</span></div>
+          <div><span class="k">方法</span><span>基于漂移方向，做低开销的轻量化激活干预与校正</span></div>
+          <div><span class="k">评估</span><span>SORRY-Bench、HarmBench 及良性任务；对照蒸馏前、蒸馏后与校正后模型</span></div>
+          <div><span class="k">后续</span><span>毕设只做简化前期实验；有实际意义的新想法再讨论，预留扩成三区英文论文及顶会合作的空间</span></div>
+        </div>
+        <h3>实验与项目</h3>
+        <p class="note">主实验按计划在寒假结束前完成。当前仍在理论与文献阶段，实验记录将在动手后写入这一节。</p>
+      </section>
+
+      <section id="literature" class="page">
+        <p class="kicker">Library</p>
+        <h2>文献库</h2>
+        <p class="note">当前阅读清单共 13 篇（正在阅读或已经读完，尚未逐篇标明进度）。会刊来源已按可核验链接填写；作者自报但未在官网独立打开核验的，会单独注明。精读/泛读是建议，不是你的阅读进度。</p>
+        <div class="filters" id="lit-filters">
+          <button type="button" class="on" data-filter="all">全部</button>
+          <button type="button" data-filter="close">精读</button>
+          <button type="button" data-filter="skim">泛读</button>
+        </div>
+        <article class="entry" data-kind="close">
+          <h3>AlphaSteer: Learning Refusal Steering with Principled Null-Space Constraint</h3>
+          <p class="meta">Sheng 等　·　2026　·　建议精读　·　<a href="https://arxiv.org/abs/2506.07022">arXiv:2506.07022</a></p>
+          <p class="sum">激活引导把拒绝方向加到中间层表征上，以增强拒答，但直接叠加常会伤害正常能力。本文提出 AlphaSteer，用零空间约束来学习拒绝方向上的转向，让安全干预尽量不干扰任务方向。对你的课题，它提供了「沿拒绝方向做有约束的轻量化干预」的数学工具，可作校正模块的对照。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>ICLR 2026（arXiv comment；Semantic Scholar / DBLP 记录为 ICLR）</span></div>
+            <div><span class="k">与主线关系</span><span>有约束的拒绝方向干预，接近轻量化激活校正。</span></div>
+            <div><span class="k">引用追踪</span><span>前序是 Arditi 等的拒绝方向与激活引导。向后可从该文的被引列表跟「零空间约束 / 安全转向」的后续工作。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="skim">
+          <h3>Distilling the Knowledge in a Neural Network</h3>
+          <p class="meta">Hinton、Vinyals、Dean　·　2015　·　建议泛读　·　<a href="https://arxiv.org/abs/1503.02531">arXiv:1503.02531</a></p>
+          <p class="sum">提出知识蒸馏：用教师模型的软标签训练更小的学生模型，以便在更低开销下逼近教师行为。这是后续序列级蒸馏和大模型蒸馏的共同出发点。对毕设是背景文献，把概念吃准即可，不必当作方法基线精读。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>NIPS 2014 Deep Learning Workshop（arXiv comment）</span></div>
+            <div><span class="k">与主线关系</span><span>知识蒸馏的原始表述，是任务书背景。</span></div>
+            <div><span class="k">引用追踪</span><span>后序本清单中的 Kim 和 Rush、MiniLLM、Agarwal 等均由此展开。被引入口走该 arXiv 页或 Semantic Scholar。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="close">
+          <h3><a href="#reading-zhao">LLMs Encode Harmfulness and Refusal Separately</a></h3>
+          <p class="meta">Zhao、Huang、Wu、Bau、Shi　·　2025　·　建议精读　·　<a href="https://arxiv.org/abs/2507.11878">arXiv:2507.11878</a>　·　<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/cd18539787d90e1d682d557c2c71b534-Abstract-Conference.html">NeurIPS 2025</a></p>
+          <p class="sum">在拒绝方向之外，指出模型内部还编码了与拒绝可分的「有害性」方向：沿有害性方向转向会改变模型对有害与否的判断，沿拒绝方向则更直接诱发拒答。某些越狱主要压低拒绝信号，却不一定抹掉内部的有害性判断。对主线很关键：蒸馏后安全退化，要分清是拒绝方向漂了，还是有害性表征还在、只是拒绝决策坏了。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>NeurIPS 2025（<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/cd18539787d90e1d682d557c2c71b534-Abstract-Conference.html">会议论文集摘要页</a>）</span></div>
+            <div><span class="k">与主线关系</span><span>把「有害性表征」和「拒绝行为」分开，是安全几何分析的理论来源之一。</span></div>
+            <div><span class="k">引用追踪</span><span>直接建立在 Arditi 等的拒绝方向之上。精读页已就绪，笔记待写入。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="close">
+          <h3>MiniLLM: On-Policy Distillation of Large Language Models</h3>
+          <p class="meta">Gu、Dong、Wei、Huang　·　2024　·　建议精读　·　<a href="https://arxiv.org/abs/2306.08543">arXiv:2306.08543</a></p>
+          <p class="sum">针对白盒大模型蒸馏，指出在学生自身分布之外做监督会有 mismatch，提出用学生 on-policy 样本向教师对齐。这是任务书里蒸馏实验模块的方法基线之一，后面做学生模型时应当对照。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>ICLR 2024（arXiv comment：Published as a conference paper in ICLR 2024）</span></div>
+            <div><span class="k">与主线关系</span><span>蒸馏设定与学生训练方式的基线，不是安全校正方法本身。</span></div>
+            <div><span class="k">引用追踪</span><span>前序为 Hinton 的蒸馏；与 Agarwal 等的 on-policy 蒸馏互为对照。Budathoki 等的实现也参考了 MiniLLM。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="skim">
+          <h3>On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes</h3>
+          <p class="meta">Agarwal 等　·　2024　·　建议泛读　·　<a href="https://arxiv.org/abs/2306.13649">arXiv:2306.13649</a></p>
+          <p class="sum">提出用学生自己采样的轨迹做 on-policy 蒸馏，由教师在学生分布上给密集的 token 级监督，以缓解 off-policy 的分布偏移。与 MiniLLM 同属 on-policy 蒸馏主线，建议在精读 MiniLLM 后对照着看，不必两篇都从头精读。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>ICLR 2024（arXiv comment：Accepted at ICLR 2024）</span></div>
+            <div><span class="k">与主线关系</span><span>蒸馏训练设定的对照方法。</span></div>
+            <div><span class="k">引用追踪</span><span>前序为 Hinton；与 MiniLLM 并列。Self-Distilled Reasoner 也沿这条 on-policy 思路往推理任务上延伸。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="close">
+          <h3><a href="#reading-arditi">Refusal in Language Models Is Mediated by a Single Direction</a></h3>
+          <p class="meta">Arditi 等　·　2024　·　建议精读　·　<a href="https://arxiv.org/abs/2406.11717">arXiv:2406.11717</a>　·　<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html">NeurIPS 2024</a></p>
+          <p class="sum">在多种对话模型上表明，拒答可由残差流中的一维方向介导：抹掉该方向后模型几乎不再拒绝有害指令，加上该方向则连无害指令也会拒。并据此给出白盒干预，分析对抗后缀如何抑制该方向的传播。这是毕设「拒绝几何 / 激活干预」的核心基线。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>NeurIPS 2024（<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html">会议论文集摘要页</a>）</span></div>
+            <div><span class="k">与主线关系</span><span>拒绝方向的直接来源，后续几何漂移和激活校正都要从这里量起。</span></div>
+            <div><span class="k">引用追踪</span><span>本清单中 AlphaSteer、Zhao 等（有害性与拒绝可分）、Safety Geometry Collapse、Safety Direction Adapter 都建立在这一方向之上。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="close">
+          <h3>RefusalGuard: Geometry-Preserving Fine-Tuning for Safety in LLMs</h3>
+          <p class="meta">Asif 和 Amiri　·　2026　·　建议精读　·　<a href="https://arxiv.org/abs/2605.01913">arXiv:2605.01913</a></p>
+          <p class="sum">指出下游微调常会破坏已对齐模型的拒答，而安全相关特征在激活空间里具有可描述的几何结构。提出几何保持微调 RefusalGuard，在更新参数时尽量保住安全几何，从而减轻拒答退化。可作「训练阶段保几何」的对照，用来对比你设想的蒸馏之后再做轻量化校正。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>COLM 2026（arXiv journal_ref）</span></div>
+            <div><span class="k">与主线关系</span><span>安全几何保持，但是微调阶段的防御，不是蒸馏后的事后校正。</span></div>
+            <div><span class="k">引用追踪</span><span>前序是安全表征/拒绝几何一类工作；可与 Safety Geometry Collapse、AlphaSteer 对照「保几何」和「事后沿方向修」两条路。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="skim">
+          <h3>SafeSteer: Localized On-Policy Distillation for Efficient Safety Alignment</h3>
+          <p class="meta">Li 等　·　2026　·　建议泛读　·　<a href="https://arxiv.org/abs/2606.02530">arXiv:2606.02530</a></p>
+          <p class="sum">用局部化的 on-policy 蒸馏做高效安全对齐，把安全行为蒸到学生模型上，而不是只在推理时加一个方向。注意文献里还有 Ghosh 等另一篇同名 SafeSteer（可解释安全转向），不是同一篇。它关心的是「用蒸馏来对齐」，不是「蒸馏把安全蒸坏了再校正」。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>EMNLP 2026 Main（据 arXiv comment；本页未在 ACL Anthology 打开逐条核验）</span></div>
+            <div><span class="k">与主线关系</span><span>蒸馏与安全对齐的对照，方向相反于「分析蒸馏引起的安全退化」。</span></div>
+            <div><span class="k">引用追踪</span><span>方法上接 on-policy 蒸馏（MiniLLM / Agarwal 一线）。向后追被引时请用完整副标题，避免和另一篇 SafeSteer 混淆。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="close">
+          <h3>Safety Direction Adapter: A Training-Free Post-Hoc Safety Patch for Fine-Tuned Open-Weight LLMs</h3>
+          <p class="meta">Han 和 Takahashi　·　2026　·　建议精读　·　<a href="https://arxiv.org/abs/2611.10056">arXiv:2611.10056</a></p>
+          <p class="sum">开源权重模型在任务微调后，从指令模型继承来的安全对齐可能被悄悄削弱。本文提出训练免费的事后安全方向补丁，加在微调后的模型上修复安全行为。这是本清单里最贴近「适配或蒸馏之后、沿安全方向做低开销校正」的方法，建议精读，但目前仍是预印本。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>预印本（arXiv:2611.10056，2026-11-06 首发；未见已核验的会刊录用）</span></div>
+            <div><span class="k">与主线关系</span><span>微调后的训练免费安全方向补丁，方法上最接近毕设的轻量化校正。</span></div>
+            <div><span class="k">引用追踪</span><span>前序是拒绝方向与微调后安全退化。可与 AlphaSteer、RefusalGuard 对照：事后补丁、有约束转向、训练中保几何。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="close">
+          <h3>Safety Geometry Collapse in Multimodal LLMs and Adaptive Drift Correction</h3>
+          <p class="meta">Guo 等　·　2026　·　建议精读　·　<a href="https://arxiv.org/abs/2605.18104">arXiv:2605.18104</a></p>
+          <p class="sum">研究多模态模型里，文本上学到的拒答难以迁移到非文本输入：模态会引入漂移方向，压缩拒绝方向上的可分性，作者称为 Safety Geometry Collapse。接着提出训练免费的 ReGap，按模型自校正信号自适应抵消漂移。问题设定与毕设「几何漂移 + 轻量化校正」几乎同构，只是漂移来自模态而不是蒸馏。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>预印本（arXiv:2605.18104）。作者主页自报 NeurIPS 2026，本页未在 neurips.cc 独立核验，不以已录用写入。</span></div>
+            <div><span class="k">与主线关系</span><span>安全几何漂移与自适应校正的直接同类工作，是机制和方法上都应精读的一篇。</span></div>
+            <div><span class="k">引用追踪</span><span>建立在文本拒绝方向（Arditi 一类）之上，再分离出与拒绝方向正交的模态漂移方向。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="skim">
+          <h3>Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models</h3>
+          <p class="meta">Zhao 等　·　2026　·　建议泛读　·　<a href="https://arxiv.org/abs/2601.18734">arXiv:2601.18734</a></p>
+          <p class="sum">用学生自己的推理轨迹做 on-policy 自蒸馏，由教师给 token 级监督，以改进推理能力。这是 on-policy 蒸馏在推理任务上的延伸，并不直接处理安全几何。建议泛读，把蒸馏设定看清楚即可。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>ICML 2026（据 arXiv comment；本页未打开 ICML 官网逐条核验）</span></div>
+            <div><span class="k">与主线关系</span><span>任务书中的蒸馏方法背景，不是安全校正论文。</span></div>
+            <div><span class="k">引用追踪</span><span>前序是 MiniLLM、Agarwal 等 on-policy 蒸馏。代码仓库见 arXiv comment 中的 OPSD。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="skim">
+          <h3>Sequence-Level Knowledge Distillation</h3>
+          <p class="meta">Kim 和 Rush　·　2016　·　建议泛读　·　<a href="https://arxiv.org/abs/1606.07947">arXiv:1606.07947</a></p>
+          <p class="sum">把知识蒸馏从词级推广到序列级，用教师的序列级分布监督学生，是机器翻译里的经典做法。任务书背景文献，把「序列级蒸馏」这个概念记住即可。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>EMNLP 2016（arXiv comment）</span></div>
+            <div><span class="k">与主线关系</span><span>序列级蒸馏的背景，不是安全几何工作。</span></div>
+            <div><span class="k">引用追踪</span><span>前序为 Hinton 等 2015。后续 LLM 序列级 / on-policy 蒸馏多从此思路延伸。</span></div>
+          </div>
+        </article>
+        <article class="entry" data-kind="skim">
+          <h3>Understanding the Role of Prompt Template in Knowledge Distillation for Safety Alignment</h3>
+          <p class="meta">Budathoki 等　·　2026　·　建议泛读　·　<a href="https://arxiv.org/abs/2609.30802">arXiv:2609.30802</a>　·　<a href="https://aclanthology.org/2026.findings-emnlp.1399/">ACL Anthology</a></p>
+          <p class="sum">发现即使在良性指令数据上做知识蒸馏，学生的安全对齐也会被削弱，而且蒸馏时用的 prompt 模板影响很大：chat 模板往往带来更大的效用提升，但攻击成功率也升得更明显。这是「蒸馏会带来安全退化、且 degeneracy 依赖于怎么蒸」的直接证据，但没有做几何或激活校正。</p>
+          <div class="fields">
+            <div><span class="k">来源</span><span>EMNLP 2026 Findings（<a href="https://aclanthology.org/2026.findings-emnlp.1399/">ACL Anthology</a>）</span></div>
+            <div><span class="k">与主线关系</span><span>蒸馏安全退化的实证和模板因素分析，可支持问题动机；不是校正方法。</span></div>
+            <div><span class="k">引用追踪</span><span>实现上参考 MiniLLM。评估用了 HarmBench、SORRY-Bench 等，与毕设拟用的评测接近。</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="reading" class="page">
+        <p class="kicker">Reading &amp; Writing</p>
+        <h2>精读与写作</h2>
+        <p class="note">列表与文献库共用字段。泛读只展示两三句摘要和是否回看；精读才进入单篇页。单篇页按三轮笔记、术语、难句来排，不整篇翻译。写作素材库单独收可复用的英文表达，每条能回溯到来源论文。</p>
+        <h3>精读</h3>
+        <article class="entry">
+          <h3><a href="#reading-arditi">Refusal in Language Models Is Mediated by a Single Direction</a></h3>
+          <p class="meta">Arditi 等　·　三轮笔记、术语、难句待写入</p>
+        </article>
+        <article class="entry">
+          <h3><a href="#reading-zhao">LLMs Encode Harmfulness and Refusal Separately</a></h3>
+          <p class="meta">Zhao 等　·　三轮笔记、术语、难句待写入</p>
+        </article>
+        <p class="note">另外 5 篇建议精读的条目会在单篇页就绪后列入；6 篇建议泛读的只留在文献库，不另开精读页。</p>
+        <h3>英文写作素材</h3>
+        <p class="note">暂无已收录的表达。精读后按来源论文补入，不预先编造例句。</p>
+      </section>
+
+      <section id="reading-arditi" class="page">
+        <p class="kicker">Close reading</p>
+        <h2>Refusal in Language Models Is Mediated by a Single Direction</h2>
+        <p class="note">建议精读。笔记结构已留好，正文待你写入。阅读进度尚未逐篇标明。</p>
+        <div class="fields">
+          <div><span class="k">作者</span><span>Arditi、Obeso、Syed、Paleka、Panickssery、Gurnee、Nanda</span></div>
+          <div><span class="k">来源</span><span>NeurIPS 2024（<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/f545448535dfde4f9786555403ab7c49-Abstract-Conference.html">会议论文集</a>；<a href="https://arxiv.org/abs/2406.11717">arXiv:2406.11717</a>）</span></div>
+          <div><span class="k">与主线关系</span><span>拒绝由单一方向介导，是激活干预与安全几何分析的核心基线。</span></div>
+          <div><span class="k">引用追踪</span><span>本清单中 AlphaSteer、Zhao 等（有害性与拒绝可分）、Safety Geometry Collapse、Safety Direction Adapter 都建立在这一方向之上。</span></div>
+        </div>
+        <h3>三轮笔记</h3>
+        <div class="round">
+          <p class="label">第一轮　通读</p>
+          <p class="note">待写入</p>
+        </div>
+        <div class="round">
+          <p class="label">第二轮　方法与证据</p>
+          <p class="note">待写入</p>
+        </div>
+        <div class="round">
+          <p class="label">第三轮　与课题的关系</p>
+          <p class="note">待写入</p>
+        </div>
+        <h3>术语</h3>
+        <p class="note">待写入</p>
+        <h3>难句</h3>
+        <p class="note">待写入</p>
+      </section>
+
+      <section id="reading-zhao" class="page">
+        <p class="kicker">Close reading</p>
+        <h2>LLMs Encode Harmfulness and Refusal Separately</h2>
+        <p class="note">建议精读。笔记结构已留好，正文待你写入。阅读进度尚未逐篇标明。</p>
+        <div class="fields">
+          <div><span class="k">作者</span><span>Zhao、Huang、Wu、Bau、Shi</span></div>
+          <div><span class="k">来源</span><span>NeurIPS 2025（<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/cd18539787d90e1d682d557c2c71b534-Abstract-Conference.html">会议论文集</a>；<a href="https://arxiv.org/abs/2507.11878">arXiv:2507.11878</a>）</span></div>
+          <div><span class="k">与主线关系</span><span>把有害性表征和拒绝行为分开，是安全几何分析的理论来源之一。</span></div>
+          <div><span class="k">引用追踪</span><span>直接建立在 Arditi 等的拒绝方向之上。</span></div>
+        </div>
+        <h3>三轮笔记</h3>
+        <div class="round">
+          <p class="label">第一轮　通读</p>
+          <p class="note">待写入</p>
+        </div>
+        <div class="round">
+          <p class="label">第二轮　方法与证据</p>
+          <p class="note">待写入</p>
+        </div>
+        <div class="round">
+          <p class="label">第三轮　与课题的关系</p>
+          <p class="note">待写入</p>
+        </div>
+        <h3>术语</h3>
+        <p class="note">待写入</p>
+        <h3>难句</h3>
+        <p class="note">待写入</p>
+      </section>
+
+      <section id="foundations" class="page">
+        <p class="kicker">Foundations</p>
+        <h2>基础沉淀</h2>
+        <p class="note">按学长要求，先把这些基础读扎实。进度以你后续反馈为准，这里只记下当前安排，不臆造完成度。</p>
+        <article class="book">
+          <h3>李航《统计学习方法》</h3>
+          <p class="meta">安排：精读</p>
+          <p>用来建立统计学习的基本语言，服务后续读论文和写方法时的表述精度。</p>
+        </article>
+        <article class="book">
+          <h3>同济版《线性代数》</h3>
+          <p class="meta">安排：通读</p>
+          <p>为理解拒绝方向、表征几何和漂移校正补齐线性代数直觉。</p>
+        </article>
+        <article class="book">
+          <h3>概率论</h3>
+          <p class="meta">安排：纳入基础栏，具体教材与进度待你确认</p>
+          <p>与统计学习方法一起，构成读实验和写论文时的数学底子。</p>
+        </article>
+      </section>
+
+      <section id="growth" class="page">
+        <p class="kicker">Growth</p>
+        <h2>成长记录</h2>
+        <h3>与学长的沟通</h3>
+        <p>每周二上午 10:00，与聂学长进行半小时进度沟通。下一次按当前节奏为 2026 年 12 月 1 日 10:00（Asia/Shanghai）。</p>
+        <h3>周报写法</h3>
+        <p>须用自己的话写下：本周解决了什么问题，以及遇到了哪些困难。纪要归档在这一栏，不另开一级分类。</p>
+        <h3>里程碑</h3>
+        <ol class="tl">
+          <li class="current">
+            <div class="when">2026 年 11 月　<span class="status">当前</span></div>
+            <div class="what">改由聂学长指导；题目定为「大语言模型蒸馏中的安全几何漂移轻量化校正方法」</div>
+          </li>
+          <li>
+            <div class="when">2026 年 12 月</div>
+            <div class="what">开题</div>
+          </li>
+          <li>
+            <div class="when">寒假结束前</div>
+            <div class="what">主实验完成</div>
+          </li>
+          <li>
+            <div class="when">2027 年 3 月前</div>
+            <div class="what">毕设与三区英文论文完成</div>
+          </li>
+        </ol>
+        <p class="note" style="margin-top:28px;">周复盘正文将在每周沟通后写入。这一版先把栏目和节点排好，便于你看结构。</p>
+      </section>
+    </main>
+
+    <footer class="site">第一版　·　2026 年 11 月 29 日　·　文献库已按 13 篇阅读清单补全来源、摘要、主线关系、引用追踪与精读/泛读建议</footer>
+  </div>
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const links = document.querySelectorAll("nav a");
+    function show(id) {
+      const ok = document.getElementById(id) ? id : "home";
+      pages.forEach((p) => p.classList.toggle("on", p.id === ok));
+      links.forEach((a) => a.classList.toggle("active", a.dataset.nav === ok));
+      if (ok === "reading-arditi" || ok === "reading-zhao") {
+        links.forEach((a) => a.classList.toggle("active", a.dataset.nav === "reading"));
+      }
+      const bt = document.getElementById("banner-timeline");
+      if (bt) bt.hidden = ok !== "home";
+      window.scrollTo(0, 0);
+    }
+    function fromHash() {
+      show((location.hash || "#home").slice(1));
+    }
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+    document.querySelectorAll("#lit-filters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#lit-filters button").forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        const f = btn.dataset.filter;
+        document.querySelectorAll("#literature .entry").forEach((el) => {
+          el.style.display = (f === "all" || el.dataset.kind.includes(f)) ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
