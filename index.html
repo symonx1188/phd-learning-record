@@ -442,21 +442,21 @@
       <section id="foundations" class="page">
         <p class="kicker">Foundations</p>
         <h2>基础沉淀</h2>
-        <p class="note">按学长要求，先把这些基础读扎实。进度以你后续反馈为准，这里只记下当前安排，不臆造完成度。</p>
+        <p class="note">按学长要求，先把这些基础读扎实。下面的进度按 2026 年 12 月 11 日补记的当周汇报填写。</p>
         <article class="book">
           <h3>李航《统计学习方法》</h3>
-          <p class="meta">安排：精读</p>
-          <p>用来建立统计学习的基本语言，服务后续读论文和写方法时的表述精度。</p>
+          <p class="meta">进度：第二章感知机、第三章 K 近邻已学；第四章朴素贝叶斯的参数估计在学</p>
+          <p>感知机按梯度下降更新参数，并跟着课本推演了例题。K 近邻理解为少数服从多数的分类，了解了 KD 树，并手推了查找流程。</p>
         </article>
         <article class="book">
           <h3>同济版《线性代数》</h3>
-          <p class="meta">安排：通读</p>
+          <p class="meta">进度：已复习完第四章「向量组」，尚未过完全书</p>
           <p>为理解拒绝方向、表征几何和漂移校正补齐线性代数直觉。</p>
         </article>
         <article class="book">
           <h3>概率论</h3>
-          <p class="meta">安排：纳入基础栏，具体教材与进度待你确认</p>
-          <p>与统计学习方法一起，构成读实验和写论文时的数学底子。</p>
+          <p class="meta">进度：已复习完第三、四章</p>
+          <p>第三、四章包括多维随机变量及其分布，以及数学期望、方差、协方差等数字特征。与《统计学习方法》对照着往下学。</p>
         </article>
       </section>
 
@@ -464,7 +464,7 @@
         <p class="kicker">Growth</p>
         <h2>成长记录</h2>
         <h3>与学长的沟通</h3>
-        <p>每周二上午 10:00，与聂学长进行半小时进度沟通。下一次按当前节奏为 2026 年 12 月 1 日 10:00（Asia/Shanghai）。</p>
+        <p>每周二上午 10:00，与聂学长进行半小时进度沟通。</p>
         <h3>周报写法</h3>
         <p>须用自己的话写下：本周解决了什么问题，以及遇到了哪些困难。纪要归档在这一栏，不另开一级分类。</p>
         <h3>里程碑</h3>
@@ -486,11 +486,28 @@
             <div class="what">毕设与三区英文论文完成</div>
           </li>
         </ol>
-        <p class="note" style="margin-top:28px;">周复盘正文将在每周沟通后写入。这一版先把栏目和节点排好，便于你看结构。</p>
+        <h3 style="margin-top:36px;">周复盘</h3>
+        <ol class="tl">
+          <li>
+            <div class="when">2026 年 11 月 25–29 日</div>
+            <div class="what">线代前三章、概率论前两章、统计学习方法第一章已过。论文主要读了 Refusal in Language Models Is Mediated by a Single Direction，以及 LLMs Encode Harmfulness and Refusal Separately。</div>
+          </li>
+          <li class="current">
+            <div class="when">2026 年 11 月 30 日–12 月 7 日　<span class="status">当周汇报</span></div>
+            <div class="what">论文读了 AdaSteer 和 AlphaEdit。线代复习完第四章「向量组」。概率论复习完第三、四章。统计学习方法学完第二章感知机和第三章 K 近邻，第四章朴素贝叶斯的参数估计在学。</div>
+          </li>
+        </ol>
+        <h3>AdaSteer</h3>
+        <p>针对安全对齐良好时仍容易被越狱、已有引导方法缺少对不同输入的动态适应，作者识别拒绝定律和有害定律，做输入感知的双向自适应引导，在保持模型功能性的同时增强防御。</p>
+        <p class="note">个人心得：前面的基础论文看过之后，这篇读起来不难，感觉是站在已有方法上继续发展，核心仍是那些。</p>
+        <h3>AlphaEdit</h3>
+        <p>定位后编辑会扰动原有知识。作者先把扰动投影到零空间，再应用到参数上，询问要保存的知识时，编辑后的输出保持不变。与性能最佳的基线相比，平均提升超过 36.7%，并且这一做法可以集成到多数现有模型编辑方法中。</p>
+        <p class="note">个人心得：学长说这篇不必细读，但自己看得很懵，估计涉及较多还不理解的理论。</p>
+        <p class="note" style="margin-top:20px;">卡住的地方和下周安排，等补充后再写入。</p>
       </section>
     </main>
 
-    <footer class="site">第一版　·　2026 年 11 月 29 日　·　文献库已按 13 篇阅读清单补全来源、摘要、主线关系、引用追踪与精读/泛读建议</footer>
+    <footer class="site">第二版　·　2026 年 12 月 11 日　·　成长记录补入 11 月 30 日至 12 月 7 日的当周汇报</footer>
   </div>
   <script>
     const pages = document.querySelectorAll(".page");
